@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency Setup Form</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F6F4;--surface:#fff;--ink:#13201C;--muted:#52615B;--line:#D5DDD9;--approve:#1F9D6B;--approve-deep:#0E5E4E;--wait:#E8A33D;--err:#B42318;
+--display:"Familjen Grotesk",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--body)}
+:focus-visible{outline:3px solid var(--wait);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+a{color:var(--approve-deep)}
+h1{font:700 clamp(30px,4.5vw,44px)/1.05 var(--display);letter-spacing:-.02em;margin:8px 0 12px}
+.lede{color:var(--muted);margin:0 0 28px}
+.chosen{background:#E7F6EE;border:1px solid #BFE3CF;border-radius:12px;padding:12px 16px;margin:0 0 28px;font-size:15.5px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0 8px}
+legend{font:700 21px/1.2 var(--display);padding:0 0 4px}
+fieldset > p.hint{color:var(--muted);margin:0 0 16px;font-size:15px}
+label{display:block;font-weight:700;font-size:15.5px;margin:0 0 6px}
+label .opt{font-weight:400;color:var(--muted)}
+.field{margin:0 0 18px}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;font:16px/1.4 var(--body);padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{font-weight:400;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--surface);margin:0;cursor:pointer}
+.consent label{font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.consent input{margin-top:5px}
+.err{color:var(--err);font-size:14.5px;margin-top:6px;display:none}
+.invalid .err{display:block}
+.invalid input,.invalid select{border-color:var(--err)}
+button.btn{font:600 17px/1 var(--display);padding:16px 24px;border-radius:999px;border:2px solid var(--approve-deep);background:var(--approve-deep);color:#fff;cursor:pointer;margin-top:12px}
+.done{display:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.done h2{font:700 28px/1.1 var(--display);margin:0 0 10px}
+.done ol{padding-left:20px}
+.pro-only{display:none}
+.pro .pro-only{display:block}
+@media (max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html">Back to packages</a>
+  <h1>Set up your Agency Agent</h1>
+  <p class="lede">Thank you for your order. These details let us prepare the system for your agency. Do not enter passwords or API keys here; we collect those safely during setup.</p>
+  <div class="chosen" id="chosen"></div>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>Your agency</legend>
+      <div class="row">
+        <div class="field"><label for="agency">Agency name</label><input id="agency" name="agency_name" type="text" required><div class="err">Enter your agency name.</div></div>
+        <div class="field"><label for="owner">Your name</label><input id="owner" name="owner_name" type="text" required><div class="err">Enter your name.</div></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required><div class="err">Enter an email address, like name@agency.com.</div></div>
+        <div class="field"><label for="wa">WhatsApp number for approvals</label><input id="wa" name="whatsapp" type="tel" placeholder="+1 555 123 4567" required><div class="err">Enter the number with country code.</div></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="country">Country and time zone</label><input id="country" name="country_timezone" type="text" placeholder="USA, Central time" required><div class="err">Enter your country and time zone.</div></div>
+        <div class="field"><label for="site">Agency website <span class="opt">(optional)</span></label><input id="site" name="website" type="url" placeholder="https://"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="logo">Logo link <span class="opt">(optional)</span></label><input id="logo" name="logo_url" type="url" placeholder="https://"></div>
+        <div class="field"><label for="color">Brand colour <span class="opt">(optional)</span></label><input id="color" name="brand_color" type="text" placeholder="#0E5E4E"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Who you want as clients</legend>
+      <div class="field"><label for="niche">Niche</label><input id="niche" name="niche" type="text" placeholder="water damage restoration, roofing, dentists" required><div class="err">Enter at least one niche.</div></div>
+      <div class="field"><label for="areas">Countries and cities to find leads in</label><input id="areas" name="lead_areas" type="text" placeholder="Houston, Dallas, Toronto" required><div class="err">Enter at least one city or country.</div></div>
+      <div class="field"><label for="volume">New leads per month</label>
+        <select id="volume" name="leads_per_month"><option>Up to 100</option><option>100 to 300</option><option>300 to 1,000</option><option>More than 1,000</option></select></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Email and your offer</legend>
+      <p class="hint">Outreach is sent from your own business email. US and Canadian law require your real business address in every email.</p>
+      <div class="row">
+        <div class="field"><label for="sender">Email address that sends outreach</label><input id="sender" name="sender_email" type="email" placeholder="hello@youragency.com" required><div class="err">Enter the sending email address.</div></div>
+        <div class="field"><label for="provider">Email provider</label>
+          <select id="provider" name="email_provider"><option>Google Workspace</option><option>Microsoft 365</option><option>Zoho Mail</option><option>Gmail (no own domain yet)</option><option>Other</option></select></div>
+      </div>
+      <div class="field"><label for="address">Business address for emails</label><input id="address" name="business_address" type="text" required><div class="err">Enter your business address.</div></div>
+      <div class="row">
+        <div class="field"><label for="offer">Package you sell to clients</label><input id="offer" name="client_package" type="text" placeholder="Local SEO Starter" required><div class="err">Enter the name of your package.</div></div>
+        <div class="field"><label for="offerprice">Its monthly price</label><input id="offerprice" name="client_price" type="text" placeholder="$750 per month" required><div class="err">Enter the price.</div></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Accounts and server</legend>
+      <div class="field"><label for="server">Server</label>
+        <select id="server" name="server"><option>I have a VPS</option><option>Please help me get a VPS</option><option>I will use a computer that stays on</option></select></div>
+      <div class="field"><label>Accounts you already have <span class="opt">(tick all that apply)</span></label>
+        <div class="checks" id="accounts">
+          <label><input type="checkbox" name="accounts" value="Meta Business"> Meta Business</label>
+          <label><input type="checkbox" name="accounts" value="WhatsApp Business API"> WhatsApp Business API</label>
+          <label><input type="checkbox" name="accounts" value="Google account for clients"> Google account</label>
+          <label><input type="checkbox" name="accounts" value="Apify"> Apify</label>
+          <label><input type="checkbox" name="accounts" value="n8n"> n8n</label>
+          <label class="pro-only"><input type="checkbox" name="accounts" value="JSON2Video"> JSON2Video</label>
+        </div></div>
+    </fieldset>
+
+    <fieldset class="pro-only">
+      <legend>Social videos</legend>
+      <div class="field"><label>Platforms</label>
+        <div class="checks">
+          <label><input type="checkbox" name="platforms" value="Facebook"> Facebook</label>
+          <label><input type="checkbox" name="platforms" value="Instagram"> Instagram</label>
+          <label><input type="checkbox" name="platforms" value="YouTube"> YouTube</label>
+          <label><input type="checkbox" name="platforms" value="LinkedIn"> LinkedIn</label>
+          <label><input type="checkbox" name="platforms" value="TikTok"> TikTok</label>
+          <label><input type="checkbox" name="platforms" value="X"> X</label>
+        </div></div>
+      <div class="row">
+        <div class="field"><label for="vstyle">Default video style</label>
+          <select id="vstyle" name="video_style"><option value="tips_images">Tips with pictures and voice</option><option value="text_reel">Text and music</option><option value="talking_head">A person speaking (needs their written consent)</option></select></div>
+        <div class="field"><label for="voice">Voice preference <span class="opt">(optional)</span></label><input id="voice" name="voice" type="text" placeholder="Female, American, calm"></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="consent">
+      <legend>Before we start</legend>
+      <label><input type="checkbox" id="c1" required> I will use the agent for white-hat SEO only: no bought links, fake reviews or spam.</label>
+      <label><input type="checkbox" id="c2" required> I understand the system starts in test mode and I switch on real outreach after my email is set up and warmed up.</label>
+      <label><input type="checkbox" id="c3" required> I will only use a real person's face or voice in videos with that person's written consent.</label>
+      <div class="err" id="consent-err">Tick all three to continue.</div>
+      <div class="field" style="margin-top:14px"><label for="notes">Anything else we should know <span class="opt">(optional)</span></label><textarea id="notes" name="notes"></textarea></div>
+    </fieldset>
+
+    <button class="btn" type="submit">Send setup details</button>
+  </form>
+
+  <div class="done" id="done" role="status" tabindex="-1">
+    <h2>Setup details sent</h2>
+    <p id="done-text">We have your details. Here is what happens next:</p>
+    <ol id="next"></ol>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var C = window.SITE_CONFIG || {};
+  var q = new URLSearchParams(location.search);
+  var pkg = (q.get('package') || 'core').toLowerCase() === 'pro' ? 'pro' : 'core';
+  var delivery = (q.get('delivery') || 'done-for-you').toLowerCase().indexOf('install') === 0 ? 'install-yourself' : 'done-for-you';
+  if (pkg === 'pro') document.body.classList.add('pro');
+  document.getElementById('chosen').textContent = 'Package: ' + (pkg === 'pro' ? 'Pro (Core plus social videos)' : 'Core (SEO and client work)') + '. Setup: ' + (delivery === 'done-for-you' ? 'we set it up for you.' : 'you install it.');
+
+  var form = document.getElementById('f');
+  function check(){
+    var ok = true;
+    form.querySelectorAll('.field').forEach(function(f){ var i = f.querySelector('input[required],select[required]'); if (!i) return; var bad = !i.checkValidity() || !String(i.value).trim(); f.classList.toggle('invalid', bad); if (bad && ok) { i.focus(); ok = false; } else if (bad) ok = false; });
+    var consentOk = ['c1','c2','c3'].every(function(id){ return document.getElementById(id).checked; });
+    document.getElementById('consent-err').style.display = consentOk ? 'none' : 'block';
+    if (!consentOk && ok) document.getElementById('c1').focus();
+    return ok && consentOk;
+  }
+  function collect(){
+    var data = { package: pkg, delivery: delivery, submitted_at: new Date().toISOString() };
+    new FormData(form).forEach(function(v, k){ if (data[k]) data[k] = [].concat(data[k], v); else data[k] = v; });
+    ['accounts','platforms'].forEach(function(k){ if (Array.isArray(data[k])) data[k] = data[k].join(', '); });
+    return data;
+  }
+  function finish(sentByEmail){
+    form.style.display = 'none';
+    var d = document.getElementById('done'); d.style.display = 'block';
+    var steps = delivery === 'done-for-you'
+      ? ['We reply within two working days to book your setup call.', 'On the call we create or connect your accounts together. You type your own passwords.', 'We test everything in test mode with you, then help you go live.']
+      : ['You receive the workflow files and the installation guide by email.', 'Follow the guide to set up your n8n, tables and accounts.', 'Run the test checklist before switching off test mode.'];
+    if (sentByEmail) document.getElementById('done-text').textContent = 'Your email app opened with your details. Press send there, then here is what happens next:';
+    var ol = document.getElementById('next'); steps.forEach(function(s){ var li = document.createElement('li'); li.textContent = s; ol.appendChild(li); });
+    d.focus();
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!check()) return;
+    var data = collect();
+    if (C.onboardingEndpoint) {
+      fetch(C.onboardingEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function(r){ if (!r.ok) throw new Error(); finish(false); })
+        .catch(function(){ alert('Your details could not be sent. Check your connection and press Send setup details again, or email ' + (C.contactEmail || 'us') + '.'); });
+    } else {
+      var body = Object.keys(data).map(function(k){ return k + ': ' + data[k]; }).join('\n');
+      location.href = 'mailto:' + (C.contactEmail || '') + '?subject=' + encodeURIComponent('Agency Agent setup: ' + (data.agency_name || '')) + '&body=' + encodeURIComponent(body);
+      finish(true);
+    }
+  });
+})();
+</script>
+</body>
+</html>
