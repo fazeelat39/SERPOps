@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rankify Agency Agent</title>
+<title>SERPOps</title>
 <meta name="description" content="An automation system that runs your SEO agency's daily work for every client. You approve the important steps on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +74,7 @@ table.plans{width:100%;border-collapse:collapse;background:var(--surface);border
 .plans th,.plans td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .plans thead th{font:700 22px/1.1 var(--display);padding-top:24px}
 .plans thead th small{display:block;font:400 15px/1.4 var(--body);color:var(--muted);margin-top:6px}
-.plans td:not(:first-child),.plans th:not(:first-child){width:28%}
+.plans td:not(:first-child),.plans th:not(:first-child){width:21%}
 .plans td.y::before{content:"";display:inline-block;width:10px;height:6px;border:2.5px solid var(--approve);border-top:0;border-right:0;transform:rotate(-45deg);margin:0 10px 3px 2px}
 .plans td.n{color:#9aa7a1}
 .plans tr.price td{font:700 20px/1.2 var(--display);border-bottom:0}
@@ -98,7 +98,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
 }
 @media (max-width:560px){
   .flow{grid-template-columns:1fr}
-  table.plans{min-width:540px}
+  table.plans{min-width:700px}
   .mark{font-size:17px}
   nav.links .btn{white-space:nowrap}
   .plans th,.plans td{padding:12px 10px;font-size:15px}
@@ -109,7 +109,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="mark" href="#"><i aria-hidden="true"></i><span id="brand">Rankify Agency Agent</span></a>
+    <a class="mark" href="#"><i aria-hidden="true"></i><span id="brand">SERPOps</span></a>
     <nav class="links" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#packages">Packages</a>
@@ -129,7 +129,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
         </div>
       </div>
       <div class="chat" aria-label="Example approval messages on WhatsApp">
-        <div class="chat-head"><b>Agency Agent</b> on WhatsApp</div>
+        <div class="chat-head"><b>SERPOps</b> on WhatsApp</div>
         <div class="msg done">
           <span class="tag">Lead list ready</span>
           14 water damage companies in Dallas, 9 with an email address.
@@ -167,8 +167,8 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
     </section>
 
     <section id="packages" aria-labelledby="pk-h">
-      <h2 id="pk-h">Two packages, two ways to get started</h2>
-      <p class="intro">Core runs your agency's SEO work. Pro adds social media videos for every client.</p>
+      <h2 id="pk-h">Core, Pro and Enterprise</h2>
+      <p class="intro">Core runs your agency's SEO work. Pro adds social media videos for every client. Enterprise is set up around a larger agency and its team.</p>
       <div class="switch" role="group" aria-label="How you get it">
         <button type="button" data-delivery="doneForYou" aria-pressed="true">We set it up for you</button>
         <button type="button" data-delivery="installYourself" aria-pressed="false">You install it</button>
@@ -177,22 +177,25 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
       <div style="overflow-x:auto">
       <table class="plans">
         <thead>
-          <tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Feature</span></th><th scope="col">Core<small>SEO and client work</small></th><th scope="col">Pro<small>Core plus social videos</small></th></tr>
+          <tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Feature</span></th><th scope="col">Core<small>SEO and client work</small></th><th scope="col">Pro<small>Core plus social videos</small></th><th scope="col">Enterprise<small>Pro, set up for your team</small></th></tr>
         </thead>
         <tbody>
-          <tr><td>Lead finding and outreach with follow-ups</td><td class="y">Included</td><td class="y">Included</td></tr>
-          <tr><td>Inbox reading and reply sorting</td><td class="y">Included</td><td class="y">Included</td></tr>
-          <tr><td>Website audit, quote and proposal emails</td><td class="y">Included</td><td class="y">Included</td></tr>
-          <tr><td>Client onboarding and access checklist</td><td class="y">Included</td><td class="y">Included</td></tr>
-          <tr><td>Monthly multi-page SEO audit per client</td><td class="y">Included</td><td class="y">Included</td></tr>
-          <tr><td>Monthly reports with Excel and invoices</td><td class="y">Included</td><td class="y">Included</td></tr>
-          <tr><td>WhatsApp approvals and error alerts</td><td class="y">Included</td><td class="y">Included</td></tr>
-          <tr><td>Social videos per client, in each client's style</td><td class="n">Not included</td><td class="y">Included</td></tr>
-          <tr class="price"><td>Price</td><td id="price-core"></td><td id="price-pro"></td></tr>
-          <tr class="buy"><td></td><td><a class="btn small" id="buy-core" href="#">Buy Core</a></td><td><a class="btn small" id="buy-pro" href="#">Buy Pro</a></td></tr>
+          <tr><td>Lead finding and outreach with follow-ups</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>AI-written outreach, reply reading and content drafts (your own AI key)</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>Website and speed audits, quotes and proposals</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>Client onboarding and monthly SEO audits</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>WordPress drafts or developer change requests</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>Monthly Excel reports with Google Search Console data, and invoices</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>WhatsApp approvals, reminders and error alerts</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>Social videos for Facebook, Instagram, YouTube and LinkedIn</td><td class="n">Not included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><td>Team approvals per account manager</td><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+          <tr><td>Installed on your server with your clients loaded, team training, 3 months priority support</td><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+          <tr class="price"><td>Price</td><td id="price-core"></td><td id="price-pro"></td><td id="price-enterprise"></td></tr>
+          <tr class="buy"><td></td><td><a class="btn small" id="buy-core" href="#">Buy Core</a></td><td><a class="btn small" id="buy-pro" href="#">Buy Pro</a></td><td><a class="btn small" id="buy-enterprise" href="#">Book a call</a></td></tr>
         </tbody>
       </table>
       </div>
+      <p class="deliv-note" id="care-note" style="margin-top:16px"></p>
     </section>
 
     <section aria-labelledby="need-h">
@@ -204,6 +207,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
             <li>A business email on your own domain</li>
             <li>A Meta Business account with a WhatsApp number for approvals</li>
             <li>An Apify account for finding leads</li>
+            <li>An AI account of your choice: Gemini, Claude, OpenAI or OpenRouter</li>
             <li>For Pro: a JSON2Video account for videos</li>
           </ul>
           <p style="color:var(--muted);margin-top:16px">With "We set it up for you", we help you create each account on a call. Passwords and keys are never sent through forms.</p>
@@ -225,14 +229,15 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
       <h2 id="faq-h">Questions</h2>
       <details><summary>What happens after I pay?</summary><p>You are taken to a short setup form for your agency details. With "We set it up for you", we contact you within two working days to plan the setup. With "You install it", you get the workflow files and the installation guide.</p></details>
       <details><summary>Can I use it for many clients?</summary><p>Yes. Each client is one line in the Companies table with its own services, cities, social pages and video style. Adding a client takes a short form.</p></details>
-      <details><summary>Which social platforms does Pro post to?</summary><p>Videos are made for Facebook and Instagram first. YouTube, LinkedIn, TikTok and X can be added once each platform's access is approved for your agency.</p></details>
+      <details><summary>Which social platforms does Pro post to?</summary><p>Facebook, Instagram (Reels), YouTube and LinkedIn, after you approve each video. Each platform needs your own access: a Meta token for Facebook and Instagram, a Google login for YouTube, and a LinkedIn app (posting as a company page needs LinkedIn's approval). YouTube keeps API uploads private until your Google project passes its review.</p></details>
+      <details><summary>Who is Enterprise for?</summary><p>Agencies with a team and 30 or more clients. We install SERPOps on your server, route approvals to each account manager, load your current clients and train your team. It starts with a call and usually a 30-day pilot on a few of your clients.</p></details>
       <details><summary>Do I need to know coding?</summary><p>No. You approve messages on WhatsApp and add clients with a form. Installing it yourself needs some comfort with n8n.</p></details>
       <details><summary>Will my emails land in spam?</summary><p>New email accounts often do at first. Use your own domain, set it up properly and warm it up for two to three weeks before real outreach. The setup includes this checklist.</p></details>
     </section>
   </main>
 
   <footer>
-    <div><span id="brand-foot">Rankify Agency Agent</span>. Questions: <a id="contact-link" href="#"></a></div>
+    <div><span id="brand-foot">SERPOps</span>. Questions: <a id="contact-link" href="#"></a></div>
   </footer>
 </div>
 
@@ -245,7 +250,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
     installYourself: 'You get the workflow files, the installation guide and the client form. You set it up on your own n8n.'
   };
   function setText(id, t){ var e = document.getElementById(id); if (e) e.textContent = t; }
-  setText('brand', C.brand || 'Rankify Agency Agent'); setText('brand-foot', C.brand || 'Rankify Agency Agent');
+  setText('brand', C.brand || 'SERPOps'); setText('brand-foot', C.brand || 'SERPOps');
   var mail = C.contactEmail || ''; var cl = document.getElementById('contact-link'); cl.textContent = mail; cl.href = 'mailto:' + mail;
   function render(){
     document.querySelectorAll('.switch button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.delivery === state ? 'true' : 'false'); });
@@ -262,6 +267,13 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
       if (link) { a.href = link; a.textContent = 'Buy ' + name; }
       else { a.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(name + ' package (' + (state === 'doneForYou' ? 'set up for me' : 'install myself') + ')'); a.textContent = 'Ask about ' + name; }
     });
+    var E = C.enterprise || {};
+    var ec = document.getElementById('price-enterprise'); ec.innerHTML = '';
+    ec.appendChild(document.createTextNode(E.price || 'Custom quote'));
+    var es = document.createElement('span'); es.textContent = E.note || 'After a call; a paid pilot is available'; ec.appendChild(es);
+    var eb = document.getElementById('buy-enterprise');
+    eb.href = E.bookingLink || ('mailto:' + mail + '?subject=' + encodeURIComponent('SERPOps Enterprise call')); eb.textContent = 'Book a call';
+    setText('care-note', C.carePlan || '');
   }
   document.querySelectorAll('.switch button').forEach(function(b){ b.addEventListener('click', function(){ state = b.dataset.delivery; render(); }); });
   render();
