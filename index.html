@@ -70,11 +70,40 @@ section .intro{color:var(--muted);max-width:60ch;margin:0 0 36px}
 .switch button{font:600 15px/1 var(--display);border:0;background:transparent;padding:11px 18px;border-radius:999px;cursor:pointer;color:var(--ink)}
 .switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .deliv-note{color:var(--muted);margin:-14px 0 24px;font-size:15.5px;max-width:64ch}
+.switch .save{font:700 12px/1 var(--display);background:var(--wait);color:#3b2603;padding:4px 7px;border-radius:999px;margin-left:6px}
+.switch button[aria-pressed="true"] .save{background:#FBEBD0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;padding-top:14px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px 22px;display:flex;flex-direction:column}
+.card.pick{border:2px solid var(--approve-deep);box-shadow:0 10px 30px -18px rgba(14,94,78,.55)}
+.card .flag{position:absolute;top:-13px;left:24px;font:700 12.5px/1 var(--display);background:var(--approve-deep);color:#fff;padding:7px 11px;border-radius:999px}
+.card h3{font:700 24px/1.1 var(--display);margin:0 0 4px}
+.card .for{color:var(--muted);font-size:15px;margin:0 0 18px;min-height:3em}
+.card .pre{font:600 14.5px/1.2 var(--display);color:var(--muted);min-height:18px;margin-bottom:6px}
+.card .care{font-size:14px;line-height:1.4;color:var(--approve-deep);background:#E8F3EF;border-radius:9px;padding:9px 11px;margin:0 0 18px;min-height:3.4em}
+.card .amt{display:flex;align-items:flex-start;gap:2px;line-height:1}
+.card .amt .cur{font:700 22px/1 var(--display);margin-top:8px}
+.card .amt .num{font:700 54px/1 var(--display);letter-spacing:-.03em}
+.card .amt .per{font:600 16px/1 var(--display);color:var(--muted);align-self:flex-end;margin:0 0 8px 4px}
+.card .amt .from{font:600 14px/1 var(--display);color:var(--muted);align-self:flex-end;margin:0 6px 9px 0}
+.card .bill{color:var(--ink);font-size:15px;margin:10px 0 12px}
+.card .buy{text-align:center;margin-bottom:20px}
+.card .incl{list-style:none;margin:0 0 16px;padding:0;font-size:15.5px}
+.card .incl li{padding-left:24px;position:relative;margin:0 0 8px}
+.card .incl li::before{content:"";position:absolute;left:3px;top:7px;width:10px;height:6px;border:2.5px solid var(--approve);border-top:0;border-right:0;transform:rotate(-45deg)}
+.small-call{display:block;text-align:center;font-size:14px;color:var(--approve-deep);margin:10px 0 0}
+.demo{padding:8px 0 64px}
+.demo h2{font:700 clamp(26px,3.4vw,36px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.demo .sub{color:var(--muted);margin:0 0 22px}
+.demo .video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1714}
+.demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.card .setup{margin:auto 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+h3.cmp{font:700 22px/1.2 var(--display);margin:0 0 16px}
+@media (max-width:900px){.cards{grid-template-columns:1fr;max-width:460px}}
 table.plans{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .plans th,.plans td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .plans thead th{font:700 22px/1.1 var(--display);padding-top:24px}
 .plans thead th small{display:block;font:400 15px/1.4 var(--body);color:var(--muted);margin-top:6px}
-.plans td:not(:first-child),.plans th:not(:first-child){width:21%}
+.plans td:not(:first-child),.plans th:not(:first-child){width:20%}
 .plans td.y::before{content:"";display:inline-block;width:10px;height:6px;border:2.5px solid var(--approve);border-top:0;border-right:0;transform:rotate(-45deg);margin:0 10px 3px 2px}
 .plans td.n{color:#9aa7a1}
 .plans tr.price td{font:700 20px/1.2 var(--display);border-bottom:0}
@@ -125,7 +154,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
         <p class="lede">The agent finds leads, writes outreach, reads replies, audits websites, onboards clients and sends monthly reports. You approve the important steps on WhatsApp, and nothing goes out without your yes.</p>
         <div class="ctas">
           <a class="btn" href="#packages">Choose a package</a>
-          <a class="btn ghost" href="#how">See how it works</a>
+          <a class="btn ghost call-link" href="#" target="_blank" rel="noopener">Book a 15-min call</a>
         </div>
       </div>
       <div class="chat" aria-label="Example approval messages on WhatsApp">
@@ -151,6 +180,12 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
       </div>
     </div>
 
+    <section id="demo" class="demo" aria-labelledby="demo-h" hidden>
+      <h2 id="demo-h">See it work in 2 minutes</h2>
+      <p class="sub">A real run: the agent finds leads, audits a website, and asks for approval on WhatsApp.</p>
+      <div class="video"><iframe id="demo-frame" title="SERPOps demo video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    </section>
+
     <section id="how" aria-labelledby="how-h">
       <h2 id="how-h">From first lead to monthly report</h2>
       <p class="intro">Each client is one line in a table with its own settings. The same steps run for all of them, on a schedule, while you approve from your phone or computer.</p>
@@ -169,11 +204,47 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
     <section id="packages" aria-labelledby="pk-h">
       <h2 id="pk-h">Core, Pro and Enterprise</h2>
       <p class="intro">Core runs your agency's SEO work. Pro adds social media videos for every client. Enterprise is set up around a larger agency and its team.</p>
-      <div class="switch" role="group" aria-label="How you get it">
-        <button type="button" data-delivery="doneForYou" aria-pressed="true">We set it up for you</button>
-        <button type="button" data-delivery="installYourself" aria-pressed="false">You install it</button>
+      <div class="switch" role="group" aria-label="Setup">
+        <button type="button" data-setup="doneForYou" aria-pressed="true">Done-for-you <span class="save">Recommended</span></button>
+        <button type="button" data-setup="installYourself" aria-pressed="false">Install yourself</button>
       </div>
-      <p class="deliv-note" id="deliv-note"></p>
+      <div class="cards">
+        <article class="card" data-plan="core">
+          <h3>Core</h3><p class="for">SEO and client work for your agency</p>
+          <div class="pre"></div>
+          <div class="amt"><span class="cur">$</span><span class="num"></span></div>
+          <p class="bill"></p>
+          <p class="care"></p>
+          <a class="btn buy" href="#" target="_blank" rel="noopener">Choose Core</a>
+          <a class="call-link small-call" href="#" target="_blank" rel="noopener">Questions? Book a 15-min call</a>
+          <ul class="incl"><li>Leads, AI outreach and follow-ups</li><li>Audits, quotes and onboarding</li><li>Monthly reports, Search Console and invoices</li><li>WhatsApp approvals and reminders</li></ul>
+          <p class="setup"></p>
+        </article>
+        <article class="card pick" data-plan="pro">
+          <span class="flag">Most popular</span>
+          <h3>Pro</h3><p class="for">Core plus social videos for every client</p>
+          <div class="pre"></div>
+          <div class="amt"><span class="cur">$</span><span class="num"></span></div>
+          <p class="bill"></p>
+          <p class="care"></p>
+          <a class="btn buy" href="#" target="_blank" rel="noopener">Choose Pro</a>
+          <a class="call-link small-call" href="#" target="_blank" rel="noopener">Questions? Book a 15-min call</a>
+          <ul class="incl"><li>Everything in Core</li><li>Videos in each client's style</li><li>Facebook, Instagram, YouTube and LinkedIn</li><li>You approve each video</li></ul>
+          <p class="setup"></p>
+        </article>
+        <article class="card" data-plan="enterprise">
+          <h3>Enterprise</h3><p class="for">For agencies with a team and 30+ clients</p>
+          <div class="pre"></div>
+          <div class="amt"><span class="cur">$</span><span class="num"></span></div>
+          <p class="bill"></p>
+          <p class="care"></p>
+          <a class="btn buy ghost" href="#" target="_blank" rel="noopener">Book a call</a>
+          <ul class="incl"><li>Everything in Pro</li><li>Team approvals per account manager</li><li>Installed on your server, your clients loaded</li><li>Team training and priority support</li></ul>
+          <p class="setup"></p>
+        </article>
+      </div>
+      <p class="deliv-note" id="care-note" style="margin:22px 0 40px"></p>
+      <h3 class="cmp">Compare features</h3>
       <div style="overflow-x:auto">
       <table class="plans">
         <thead>
@@ -189,13 +260,12 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
           <tr><td>WhatsApp approvals, reminders and error alerts</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
           <tr><td>Social videos for Facebook, Instagram, YouTube and LinkedIn</td><td class="n">Not included</td><td class="y">Included</td><td class="y">Included</td></tr>
           <tr><td>Team approvals per account manager</td><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
-          <tr><td>Installed on your server with your clients loaded, team training, 3 months priority support</td><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
-          <tr class="price"><td>Price</td><td id="price-core"></td><td id="price-pro"></td><td id="price-enterprise"></td></tr>
-          <tr class="buy"><td></td><td><a class="btn small" id="buy-core" href="#">Buy Core</a></td><td><a class="btn small" id="buy-pro" href="#">Buy Pro</a></td><td><a class="btn small" id="buy-enterprise" href="#">Book a call</a></td></tr>
+          <tr><td>Installed for you on a call, with your accounts connected</td><td class="y">With Done-for-you</td><td class="y">With Done-for-you</td><td class="y">Included</td></tr>
+          <tr><td>Your current clients loaded and team training</td><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+          <tr><td>Care: updates, fixes when Google, Meta or Apify change, and support</td><td class="y" id="care-core"></td><td class="y" id="care-pro"></td><td class="y" id="care-ent"></td></tr>
         </tbody>
       </table>
       </div>
-      <p class="deliv-note" id="care-note" style="margin-top:16px"></p>
     </section>
 
     <section aria-labelledby="need-h">
@@ -210,7 +280,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
             <li>An AI account of your choice: Gemini, Claude, OpenAI or OpenRouter</li>
             <li>For Pro: a JSON2Video account for videos</li>
           </ul>
-          <p style="color:var(--muted);margin-top:16px">With "We set it up for you", we help you create each account on a call. Passwords and keys are never sent through forms.</p>
+          <p style="color:var(--muted);margin-top:16px">With Done-for-you, we help you create each account on a call. Passwords and keys are never sent through forms.</p>
         </div>
         <div>
           <h2>What to expect</h2>
@@ -227,7 +297,9 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
 
     <section id="faq" aria-labelledby="faq-h">
       <h2 id="faq-h">Questions</h2>
-      <details><summary>What happens after I pay?</summary><p>You are taken to a short setup form for your agency details. With "We set it up for you", we contact you within two working days to plan the setup. With "You install it", you get the workflow files and the installation guide.</p></details>
+      <details><summary>What happens after I pay?</summary><p>You are taken to a short form for your agency details. With Done-for-you, we contact you within two working days to book the setup call. With Install yourself, you get the installer and the step-by-step guide right away.</p></details>
+      <details><summary>Is it a one-time payment?</summary><p>Yes. You pay for SERPOps once, in full or in three monthly payments, and it is yours to keep. The only monthly part is Care, and the first three months of Care are included.</p></details>
+      <details><summary>What is Care, and can I stop it?</summary><p>Care keeps SERPOps working as tools change: updates, fixes when Google, Meta or Apify change their systems, new features and support by email. After the three included months it is <span id="care-faq"></span>. You can stop Care any time; SERPOps keeps running, only updates and support stop.</p></details>
       <details><summary>Can I use it for many clients?</summary><p>Yes. Each client is one line in the Companies table with its own services, cities, social pages and video style. Adding a client takes a short form.</p></details>
       <details><summary>Which social platforms does Pro post to?</summary><p>Facebook, Instagram (Reels), YouTube and LinkedIn, after you approve each video. Each platform needs your own access: a Meta token for Facebook and Instagram, a Google login for YouTube, and a LinkedIn app (posting as a company page needs LinkedIn's approval). YouTube keeps API uploads private until your Google project passes its review.</p></details>
       <details><summary>Who is Enterprise for?</summary><p>Agencies with a team and 30 or more clients. We install SERPOps on your server, route approvals to each account manager, load your current clients and train your team. It starts with a call and usually a 30-day pilot on a few of your clients.</p></details>
@@ -238,44 +310,64 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px;border-top:1px so
 
   <footer>
     <div><span id="brand-foot">SERPOps</span>. Questions: <a id="contact-link" href="#"></a></div>
+    <div style="margin-top:6px">SERPOps is licensed per agency. See our <a href="terms.html">License Terms</a>.</div>
   </footer>
 </div>
 
 <script src="config.js"></script>
 <script>
 (function(){
-  var C = window.SITE_CONFIG || {}; var state = 'doneForYou';
-  var notes = {
-    doneForYou: 'We set up the system on your server, connect your accounts with you, test it with you, and support you for the first month.',
-    installYourself: 'You get the workflow files, the installation guide and the client form. You set it up on your own n8n.'
-  };
+  var C = window.SITE_CONFIG || {}; var setup = 'doneForYou';
+  var P = C.plans || {}; var NAMES = { core: 'Core', pro: 'Pro', enterprise: 'Enterprise' };
+  var LABEL = { doneForYou: 'done-for-you', installYourself: 'install yourself' };
   function setText(id, t){ var e = document.getElementById(id); if (e) e.textContent = t; }
   setText('brand', C.brand || 'SERPOps'); setText('brand-foot', C.brand || 'SERPOps');
   var mail = C.contactEmail || ''; var cl = document.getElementById('contact-link'); cl.textContent = mail; cl.href = 'mailto:' + mail;
-  function render(){
-    document.querySelectorAll('.switch button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.delivery === state ? 'true' : 'false'); });
-    setText('deliv-note', notes[state]);
-    ['core','pro'].forEach(function(p){
-      var price = ((C.prices || {})[p] || {})[state] || '';
-      var cell = document.getElementById('price-' + p);
-      cell.innerHTML = '';
-      cell.appendChild(document.createTextNode(price || 'Price on request'));
-      var s = document.createElement('span'); s.textContent = price ? (state === 'doneForYou' ? 'Includes setup and first-month support' : 'Files and guide') : 'Ask us for a quote'; cell.appendChild(s);
-      var link = ((C.checkout || {})[p] || {})[state] || '';
-      var a = document.getElementById('buy-' + p);
-      var name = p === 'core' ? 'Core' : 'Pro';
-      if (link) { a.href = link; a.textContent = 'Buy ' + name; }
-      else { a.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(name + ' package (' + (state === 'doneForYou' ? 'set up for me' : 'install myself') + ')'); a.textContent = 'Ask about ' + name; }
-    });
-    var E = C.enterprise || {};
-    var ec = document.getElementById('price-enterprise'); ec.innerHTML = '';
-    ec.appendChild(document.createTextNode(E.price || 'Custom quote'));
-    var es = document.createElement('span'); es.textContent = E.note || 'After a call; a paid pilot is available'; ec.appendChild(es);
-    var eb = document.getElementById('buy-enterprise');
-    eb.href = E.bookingLink || ('mailto:' + mail + '?subject=' + encodeURIComponent('SERPOps Enterprise call')); eb.textContent = 'Book a call';
-    setText('care-note', C.carePlan || '');
+  // With no checkout link yet, the button opens a ready email in Gmail in a new tab (works without a mail app).
+  function mailLink(subject, body){ return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(mail) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body || ''); }
+  function money(n){ return n || n === 0 ? Number(n).toLocaleString('en-US') : '?'; }
+  var core = P.core || {}, pro = P.pro || {}, ent = P.enterprise || {};
+  var booking = C.bookingLink || (C.enterprise || {}).bookingLink || '';
+  var callHref = booking || mailLink('SERPOps: book a 15-min call', 'Hi, I would like a short call about SERPOps. Agency name: \nYour time zone: \nBest times to talk: ');
+  document.querySelectorAll('.call-link').forEach(function(a){ a.href = callHref; });
+  // Demo video: paste a Loom or YouTube link in config.js
+  function embedUrl(u){
+    if (!u) return '';
+    var m = u.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/); if (m) return 'https://www.loom.com/embed/' + m[1];
+    m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/); if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1];
+    return '';
   }
-  document.querySelectorAll('.switch button').forEach(function(b){ b.addEventListener('click', function(){ state = b.dataset.delivery; render(); }); });
+  var demo = embedUrl(C.demoVideo || '');
+  if (demo) { document.getElementById('demo-frame').src = demo; document.getElementById('demo').hidden = false; }
+  setText('care-core', '3 months included, then $' + money(core.care) + '/mo');
+  setText('care-pro', '3 months included, then $' + money(pro.care) + '/mo');
+  setText('care-ent', 'Included, from $' + money(ent.careFrom) + '/mo');
+  setText('care-faq', '$' + money(core.care) + ' a month for Core and $' + money(pro.care) + ' for Pro');
+  function render(){
+    document.querySelectorAll('.switch button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.setup === setup ? 'true' : 'false'); });
+    document.querySelectorAll('.card').forEach(function(card){
+      var key = card.dataset.plan, p = P[key] || {}, name = NAMES[key], a = card.querySelector('.buy');
+      if (key === 'enterprise') {
+        card.querySelector('.pre').textContent = 'Setup from';
+        card.querySelector('.num').textContent = money(p.setupFrom);
+        card.querySelector('.bill').textContent = 'Then Care from $' + money(p.careFrom) + '/mo';
+        card.querySelector('.care').textContent = 'Starts with a call. A paid 30-day pilot on a few of your clients is available.';
+        card.querySelector('.setup').textContent = 'We install it on your server and set it up around your team.';
+        a.href = booking || mailLink('SERPOps Enterprise: book a call', 'Hi, I would like to book a call about SERPOps Enterprise. Agency name: \nNumber of clients: \nBest time to talk: ');
+        return;
+      }
+      var o = p[setup] || {};
+      card.querySelector('.pre').textContent = '3 monthly payments of';
+      card.querySelector('.num').textContent = money(o.split);
+      card.querySelector('.bill').textContent = 'or $' + money(o.once) + ' paid once';
+      card.querySelector('.care').textContent = '3 months of Care included, then $' + money(p.care) + '/mo. Stop any time.';
+      card.querySelector('.setup').textContent = setup === 'doneForYou' ? 'We install it with you on a call and connect your accounts.' : 'You install it with our step-by-step guide. Some comfort with n8n helps.';
+      var link = ((C.checkout || {})[key] || {})[setup] || '';
+      a.href = link || mailLink('SERPOps ' + name + ' (' + LABEL[setup] + ')', 'Hi, I would like SERPOps ' + name + ', ' + LABEL[setup] + '. Agency name: \nPay once or in 3 payments: ');
+    });
+    setText('care-note', C.costNote || '');
+  }
+  document.querySelectorAll('.switch button').forEach(function(b){ b.addEventListener('click', function(){ setup = b.dataset.setup; render(); }); });
   render();
 })();
 </script>

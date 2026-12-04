@@ -47,7 +47,7 @@ button.btn{font:600 17px/1 var(--display);padding:16px 24px;border-radius:999px;
 <body>
 <div class="wrap">
   <a href="index.html">Back to packages</a>
-  <h1>Set up your Agency Agent</h1>
+  <h1>Set up SERPOps</h1>
   <p class="lede">Thank you for your order. These details let us prepare the system for your agency. Do not enter passwords or API keys here; we collect those safely during setup.</p>
   <div class="chosen" id="chosen"></div>
 
@@ -192,7 +192,7 @@ button.btn{font:600 17px/1 var(--display);padding:16px 24px;border-radius:999px;
         .catch(function(){ alert('Your details could not be sent. Check your connection and press Send setup details again, or email ' + (C.contactEmail || 'us') + '.'); });
     } else {
       var body = Object.keys(data).map(function(k){ return k + ': ' + data[k]; }).join('\n');
-      location.href = 'mailto:' + (C.contactEmail || '') + '?subject=' + encodeURIComponent('Agency Agent setup: ' + (data.agency_name || '')) + '&body=' + encodeURIComponent(body);
+      location.href = 'mailto:' + (C.contactEmail || '') + '?subject=' + encodeURIComponent('SERPOps setup: ' + (data.agency_name || '')) + '&body=' + encodeURIComponent(body);
       finish(true);
     }
   });

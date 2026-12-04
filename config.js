@@ -4,29 +4,45 @@ window.SITE_CONFIG = {
   brand: "SERPOps",
   contactEmail: "hello.rankifygrowth@gmail.com",
 
-  // Prices shown on the packages table for Core and Pro.
-  prices: {
-    core: { doneForYou: "$997", installYourself: "$497" },
-    pro:  { doneForYou: "$1,497", installYourself: "$797" }
+  // Your free Cal.com or Calendly link for 15-minute calls. Used by every "Book a call" button.
+  // While empty, those buttons open a ready email in Gmail instead.
+  bookingLink: "",
+
+  // A 2-minute demo video: paste a Loom share link (https://www.loom.com/share/...) or a YouTube link.
+  // While empty, the demo section stays hidden.
+  demoVideo: "",
+
+  // One-time prices in USD. "once" = paid in full; "split" = each of 3 monthly payments.
+  // "care" = monthly Care price after the 3 included months (updates, API fixes, support).
+  plans: {
+    core: {
+      doneForYou:     { once: 997, split: 333 },
+      installYourself:{ once: 497, split: 166 },
+      care: 79
+    },
+    pro: {
+      doneForYou:     { once: 1497, split: 499 },
+      installYourself:{ once: 797,  split: 266 },
+      care: 129
+    },
+    enterprise: { setupFrom: 4997, careFrom: 499 }
   },
 
-  // Checkout links from Gumroad, Lemon Squeezy, Paddle or Polar.
-  // After payment, set the checkout's redirect URL to: https://<your-site>/onboarding.html?package=core&delivery=done-for-you
-  // While a link is empty, the button opens an email to contactEmail instead.
+  // Checkout links from Gumroad, Lemon Squeezy, Paddle or Polar: one product per plan and setup type.
+  // Inside each product, offer "pay once" and "3 payments" as two options.
+  // After payment, set the checkout's redirect URL to:
+  //   https://<your-site>/onboarding.html?package=core&delivery=done-for-you   (or install-yourself)
+  // While a link is empty, the button opens a ready email in Gmail instead.
   checkout: {
     core: { doneForYou: "", installYourself: "" },
     pro:  { doneForYou: "", installYourself: "" }
   },
 
-  // Enterprise is always sold after a call. bookingLink can be a Calendly or Google Calendar booking page.
-  enterprise: {
-    price: "From $10,000",
-    note: "Custom quote after a call; 30-day pilot from $1,500",
-    bookingLink: ""
-  },
+  // Optional: a different booking page just for Enterprise calls. Leave empty to use bookingLink above.
+  enterprise: { bookingLink: "" },
 
-  // Line shown under the packages table.
-  carePlan: "Optional SERPOps Care for Core and Pro: $79 per month for updates, fixes and support. Your own tool costs (server, AI, Apify, video) are separate.",
+  // Line shown under the cards.
+  costNote: "Prices are for SERPOps itself. Your own tools are paid directly by you: server and n8n, your AI provider, Apify for leads and, for Pro, video rendering.",
 
   // Where the onboarding form posts its data (for example an n8n webhook on your server).
   // While empty, the form opens a ready-to-send email to contactEmail instead.
