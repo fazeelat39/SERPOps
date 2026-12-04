@@ -6,7 +6,7 @@ window.SITE_CONFIG = {
 
   // Your free Cal.com or Calendly link for 15-minute calls. Used by every "Book a call" button.
   // While empty, those buttons open a ready email in Gmail instead.
-  bookingLink: "",
+  bookingLink: "farzana-allah-ditta-15mzas",
 
   // A 2-minute demo video: paste a Loom share link (https://www.loom.com/share/...) or a YouTube link.
   // While empty, the demo section stays hidden.
